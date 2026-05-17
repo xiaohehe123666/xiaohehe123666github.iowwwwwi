@@ -1,0 +1,14 @@
+{
+  "name": "glow-it-server",
+  "version": "1.0.0",
+  "description": "GLOW IT 案例管理后端服务",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}

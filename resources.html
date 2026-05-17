@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>搜游工程师推荐 - GLOW IT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar h1 {
+            font-size: 24px;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar a {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .navbar a:hover {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        /* 头部区域 */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .header h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 主内容区 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* 分类卡片 */
+        .category-section {
+            margin-bottom: 40px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .category-icon {
+            font-size: 24px;
+        }
+
+        .category-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .category-desc {
+            font-size: 14px;
+            color: #64748b;
+            margin-left: auto;
+        }
+
+        /* 链接卡片 */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .link-card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .link-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .link-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .link-favicon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .link-info {
+            flex: 1;
+        }
+
+        .link-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 3px;
+        }
+
+        .link-url {
+            font-size: 12px;
+            color: #64748b;
+            word-break: break-all;
+        }
+
+        .link-desc {
+            font-size: 13px;
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+
+        .link-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px;
+        }
+
+        .link-tag {
+            padding: 4px 10px;
+            background: rgba(59, 130, 246, 0.2);
+            border-radius: 15px;
+            font-size: 11px;
+            color: #60a5fa;
+        }
+
+        /* 搜索框 */
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            background: rgba(30, 41, 59, 0.8);
+            color: #e2e8f0;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: #3b82f6;
+        }
+
+        .search-box::after {
+            content: '🔍';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.9);
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navbar h1 {
+                font-size: 18px;
+            }
+            
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="navbar">
+        <h1>🔗 搜游工程师推荐</h1>
+        <a href="index.html">← 返回首页</a>
+    </div>
+
+    <!-- 头部区域 -->
+    <div class="header">
+        <h2>工程师必备资源导航</h2>
+        <p>精心整理的编程学习、技术博客和开发工具网站，助你在编程道路上走得更远</p>
+    </div>
+
+    <!-- 搜索框 -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="搜索资源...">
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="container" id="linksContainer">
+        <!-- 技术博客 -->
+        <div class="category-section">
+            <div class="category-header">
+                <span class="category-icon">📝</span>
+                <span class="category-title">技术博客</span>
+                <span class="category-desc">优质技术文章来源</span>
+            </div>
+            <div class="links-grid">
+                <div class="link-card" onclick="openLink('https://www.cnblogs.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">博</div>
+                        <div class="link-info">
+                            <div class="link-title">博客园</div>
+                            <div class="link-url">cnblogs.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">国内最大的程序员博客社区，汇聚各类技术文章</div>
+                    <div class="link-tags">
+                        <span class="link-tag">综合</span>
+                        <span class="link-tag">博客</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://segmentfault.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">思</div>
+                        <div class="link-info">
+                            <div class="link-title">思否</div>
+                            <div class="link-url">segmentfault.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">技术问答与分享社区，解决编程难题的好去处</div>
+                    <div class="link-tags">
+                        <span class="link-tag">问答</span>
+                        <span class="link-tag">社区</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://juejin.cn/')">
+                    <div class="link-header">
+                        <div class="link-favicon">掘</div>
+                        <div class="link-info">
+                            <div class="link-title">掘金</div>
+                            <div class="link-url">juejin.cn</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">高质量技术社区，前端开发者的聚集地</div>
+                    <div class="link-tags">
+                        <span class="link-tag">前端</span>
+                        <span class="link-tag">社区</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://www.infoq.cn/')">
+                    <div class="link-header">
+                        <div class="link-favicon">I</div>
+                        <div class="link-info">
+                            <div class="link-title">InfoQ</div>
+                            <div class="link-url">infoq.cn</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">前沿技术资讯平台，关注技术趋势和最佳实践</div>
+                    <div class="link-tags">
+                        <span class="link-tag">资讯</span>
+                        <span class="link-tag">架构</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://www.oschina.net/')">
+                    <div class="link-header">
+                        <div class="link-favicon">O</div>
+                        <div class="link-info">
+                            <div class="link-title">开源中国</div>
+                            <div class="link-url">oschina.net</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">开源技术社区，分享开源项目和技术动态</div>
+                    <div class="link-tags">
+                        <span class="link-tag">开源</span>
+                        <span class="link-tag">社区</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://tech.meituan.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">美</div>
+                        <div class="link-info">
+                            <div class="link-title">美团技术团队</div>
+                            <div class="link-url">tech.meituan.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">美团技术团队博客，分享一线技术实践经验</div>
+                    <div class="link-tags">
+                        <span class="link-tag">大厂</span>
+                        <span class="link-tag">实践</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 编程学习 -->
+        <div class="category-section">
+            <div class="category-header">
+                <span class="category-icon">📚</span>
+                <span class="category-title">编程学习</span>
+                <span class="category-desc">在线学习平台</span>
+            </div>
+            <div class="links-grid">
+                <div class="link-card" onclick="openLink('https://leetcode.cn/')">
+                    <div class="link-header">
+                        <div class="link-favicon">L</div>
+                        <div class="link-info">
+                            <div class="link-title">力扣</div>
+                            <div class="link-url">leetcode.cn</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">全球最受欢迎的算法刷题平台，提升编程能力</div>
+                    <div class="link-tags">
+                        <span class="link-tag">算法</span>
+                        <span class="link-tag">面试</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://www.nowcoder.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">牛</div>
+                        <div class="link-info">
+                            <div class="link-title">牛客网</div>
+                            <div class="link-url">nowcoder.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">程序员求职学习平台，包含大量面试题和题库</div>
+                    <div class="link-tags">
+                        <span class="link-tag">面试</span>
+                        <span class="link-tag">题库</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://www.runoob.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">R</div>
+                        <div class="link-info">
+                            <div class="link-title">菜鸟教程</div>
+                            <div class="link-url">runoob.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">入门级编程教程网站，适合初学者</div>
+                    <div class="link-tags">
+                        <span class="link-tag">入门</span>
+                        <span class="link-tag">教程</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://www.w3schools.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">W3</div>
+                        <div class="link-info">
+                            <div class="link-title">W3Schools</div>
+                            <div class="link-url">w3schools.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">全球最受欢迎的Web技术学习网站</div>
+                    <div class="link-tags">
+                        <span class="link-tag">Web</span>
+                        <span class="link-tag">英文</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://www.freecodecamp.org/')">
+                    <div class="link-header">
+                        <div class="link-favicon">F</div>
+                        <div class="link-info">
+                            <div class="link-title">freeCodeCamp</div>
+                            <div class="link-url">freecodecamp.org</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">免费的编程学习平台，包含完整的学习路径</div>
+                    <div class="link-tags">
+                        <span class="link-tag">免费</span>
+                        <span class="link-tag">全栈</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://www.coursera.org/')">
+                    <div class="link-header">
+                        <div class="link-favicon">C</div>
+                        <div class="link-info">
+                            <div class="link-title">Coursera</div>
+                            <div class="link-url">coursera.org</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">全球顶尖大学课程平台，获取专业认证</div>
+                    <div class="link-tags">
+                        <span class="link-tag">名校</span>
+                        <span class="link-tag">认证</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- API文档 -->
+        <div class="category-section">
+            <div class="category-header">
+                <span class="category-icon">📖</span>
+                <span class="category-title">技术文档</span>
+                <span class="category-desc">API参考与技术手册</span>
+            </div>
+            <div class="links-grid">
+                <div class="link-card" onclick="openLink('https://docs.python.org/')">
+                    <div class="link-header">
+                        <div class="link-favicon">Py</div>
+                        <div class="link-info">
+                            <div class="link-title">Python官方文档</div>
+                            <div class="link-url">docs.python.org</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">Python官方文档，最权威的参考资料</div>
+                    <div class="link-tags">
+                        <span class="link-tag">Python</span>
+                        <span class="link-tag">官方</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://developer.mozilla.org/')">
+                    <div class="link-header">
+                        <div class="link-favicon">MDN</div>
+                        <div class="link-info">
+                            <div class="link-title">MDN Web Docs</div>
+                            <div class="link-url">developer.mozilla.org</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">Mozilla官方Web技术文档，前端开发者必备</div>
+                    <div class="link-tags">
+                        <span class="link-tag">前端</span>
+                        <span class="link-tag">Web</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://react.dev/')">
+                    <div class="link-header">
+                        <div class="link-favicon">R</div>
+                        <div class="link-info">
+                            <div class="link-title">React官方文档</div>
+                            <div class="link-url">react.dev</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">React官方文档，学习React的最佳资源</div>
+                    <div class="link-tags">
+                        <span class="link-tag">React</span>
+                        <span class="link-tag">前端</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://spring.io/docs')">
+                    <div class="link-header">
+                        <div class="link-favicon">S</div>
+                        <div class="link-info">
+                            <div class="link-title">Spring官方文档</div>
+                            <div class="link-url">spring.io/docs</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">Spring Framework官方文档</div>
+                    <div class="link-tags">
+                        <span class="link-tag">Java</span>
+                        <span class="link-tag">后端</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://kubernetes.io/docs/')">
+                    <div class="link-header">
+                        <div class="link-favicon">K8s</div>
+                        <div class="link-info">
+                            <div class="link-title">Kubernetes文档</div>
+                            <div class="link-url">kubernetes.io/docs</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">Kubernetes官方文档，容器编排权威指南</div>
+                    <div class="link-tags">
+                        <span class="link-tag">DevOps</span>
+                        <span class="link-tag">云原生</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://redis.io/docs/')">
+                    <div class="link-header">
+                        <div class="link-favicon">Re</div>
+                        <div class="link-info">
+                            <div class="link-title">Redis官方文档</div>
+                            <div class="link-url">redis.io/docs</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">Redis官方文档，高性能缓存数据库</div>
+                    <div class="link-tags">
+                        <span class="link-tag">数据库</span>
+                        <span class="link-tag">缓存</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 工具资源 -->
+        <div class="category-section">
+            <div class="category-header">
+                <span class="category-icon">🛠️</span>
+                <span class="category-title">开发工具</span>
+                <span class="category-desc">提升开发效率的工具</span>
+            </div>
+            <div class="links-grid">
+                <div class="link-card" onclick="openLink('https://www.github.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">GH</div>
+                        <div class="link-info">
+                            <div class="link-title">GitHub</div>
+                            <div class="link-url">github.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">全球最大的代码托管平台，开源社区中心</div>
+                    <div class="link-tags">
+                        <span class="link-tag">代码托管</span>
+                        <span class="link-tag">开源</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://gitee.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">G</div>
+                        <div class="link-info">
+                            <div class="link-title">Gitee</div>
+                            <div class="link-url">gitee.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">国内代码托管平台，GitHub的国内替代</div>
+                    <div class="link-tags">
+                        <span class="link-tag">代码托管</span>
+                        <span class="link-tag">国内</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://www.stackoverflow.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">SO</div>
+                        <div class="link-info">
+                            <div class="link-title">Stack Overflow</div>
+                            <div class="link-url">stackoverflow.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">全球最大的程序员问答社区</div>
+                    <div class="link-tags">
+                        <span class="link-tag">问答</span>
+                        <span class="link-tag">英文</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://www.npmjs.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">NPM</div>
+                        <div class="link-info">
+                            <div class="link-title">npm</div>
+                            <div class="link-url">npmjs.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">Node.js包管理平台，前端生态核心</div>
+                    <div class="link-tags">
+                        <span class="link-tag">包管理</span>
+                        <span class="link-tag">前端</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://pypi.org/')">
+                    <div class="link-header">
+                        <div class="link-favicon">PyPI</div>
+                        <div class="link-info">
+                            <div class="link-title">PyPI</div>
+                            <div class="link-url">pypi.org</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">Python包索引，Python生态的核心</div>
+                    <div class="link-tags">
+                        <span class="link-tag">包管理</span>
+                        <span class="link-tag">Python</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://codepen.io/')">
+                    <div class="link-header">
+                        <div class="link-favicon">CP</div>
+                        <div class="link-info">
+                            <div class="link-title">CodePen</div>
+                            <div class="link-url">codepen.io</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">前端代码在线编辑器，快速原型开发</div>
+                    <div class="link-tags">
+                        <span class="link-tag">在线编辑</span>
+                        <span class="link-tag">前端</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI工具 -->
+        <div class="category-section">
+            <div class="category-header">
+                <span class="category-icon">🤖</span>
+                <span class="category-title">AI工具</span>
+                <span class="category-desc">人工智能辅助开发</span>
+            </div>
+            <div class="links-grid">
+                <div class="link-card" onclick="openLink('https://chat.openai.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">GPT</div>
+                        <div class="link-info">
+                            <div class="link-title">ChatGPT</div>
+                            <div class="link-url">chat.openai.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">OpenAI的AI聊天机器人，编程好帮手</div>
+                    <div class="link-tags">
+                        <span class="link-tag">AI助手</span>
+                        <span class="link-tag">编程</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://gemini.google.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">G</div>
+                        <div class="link-info">
+                            <div class="link-title">Gemini</div>
+                            <div class="link-url">gemini.google.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">Google的AI助手，支持多模态输入</div>
+                    <div class="link-tags">
+                        <span class="link-tag">AI助手</span>
+                        <span class="link-tag">多模态</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://www.cursor.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">C</div>
+                        <div class="link-info">
+                            <div class="link-title">Cursor</div>
+                            <div class="link-url">cursor.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">AI驱动的代码编辑器，智能代码补全</div>
+                    <div class="link-tags">
+                        <span class="link-tag">编辑器</span>
+                        <span class="link-tag">AI</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://github.com/features/copilot/')">
+                    <div class="link-header">
+                        <div class="link-favicon">Copilot</div>
+                        <div class="link-info">
+                            <div class="link-title">GitHub Copilot</div>
+                            <div class="link-url">github.com/features/copilot</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">AI代码助手，实时代码补全</div>
+                    <div class="link-tags">
+                        <span class="link-tag">代码助手</span>
+                        <span class="link-tag">GitHub</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://leetcode.cn/problemset/')">
+                    <div class="link-header">
+                        <div class="link-favicon">LC</div>
+                        <div class="link-info">
+                            <div class="link-title">LeetCode题库</div>
+                            <div class="link-url">leetcode.cn/problemset</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">算法刷题必备，面试准备神器</div>
+                    <div class="link-tags">
+                        <span class="link-tag">算法</span>
+                        <span class="link-tag">面试</span>
+                    </div>
+                </div>
+
+                <div class="link-card" onclick="openLink('https://www.drawio.com/')">
+                    <div class="link-header">
+                        <div class="link-favicon">Di</div>
+                        <div class="link-info">
+                            <div class="link-title">Draw.io</div>
+                            <div class="link-url">drawio.com</div>
+                        </div>
+                    </div>
+                    <div class="link-desc">免费的流程图和思维导图工具</div>
+                    <div class="link-tags">
+                        <span class="link-tag">绘图</span>
+                        <span class="link-tag">流程图</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        © 2026 GLOW IT - 搜游工程师推荐资源导航
+    </footer>
+
+    <script>
+        // 打开链接
+        function openLink(url) {
+            window.open(url, '_blank');
+        }
+
+        // 搜索功能
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            var searchTerm = e.target.value.toLowerCase();
+            var linkCards = document.querySelectorAll('.link-card');
+            
+            linkCards.forEach(function(card) {
+                var title = card.querySelector('.link-title').textContent.toLowerCase();
+                var desc = card.querySelector('.link-desc').textContent.toLowerCase();
+                var tags = card.querySelectorAll('.link-tag');
+                
+                var match = title.includes(searchTerm) || desc.includes(searchTerm);
+                
+                tags.forEach(function(tag) {
+                    if (tag.textContent.toLowerCase().includes(searchTerm)) {
+                        match = true;
+                    }
+                });
+                
+                card.style.display = match ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>

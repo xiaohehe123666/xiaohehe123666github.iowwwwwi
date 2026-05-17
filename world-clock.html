@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界时钟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        header h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #2563eb, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+        }
+
+        .clock-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .clock-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 32px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .clock-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .clock-card .city {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .clock-card .timezone {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .clock-card .time {
+            font-size: 56px;
+            font-weight: 700;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+            margin-bottom: 8px;
+        }
+
+        .clock-card .date {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .search-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .search-section h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 16px 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: #2563eb;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .search-box button {
+            padding: 16px 32px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-box button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+        }
+
+        .bing-link {
+            margin-top: 20px;
+        }
+
+        .bing-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .bing-link a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 32px;
+            }
+
+            .clock-card .time {
+                font-size: 40px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 世界时钟</h1>
+            <p>实时查看全球主要城市时间</p>
+        </header>
+
+        <div class="clock-grid">
+            <div class="clock-card" data-timezone="Asia/Shanghai">
+                <div class="city">北京</div>
+                <div class="timezone">UTC+8</div>
+                <div class="time" id="time-shanghai"></div>
+                <div class="date" id="date-shanghai"></div>
+            </div>
+
+            <div class="clock-card" data-timezone="America/New_York">
+                <div class="city">纽约</div>
+                <div class="timezone">UTC-5</div>
+                <div class="time" id="time-newyork"></div>
+                <div class="date" id="date-newyork"></div>
+            </div>
+
+            <div class="clock-card" data-timezone="Europe/London">
+                <div class="city">伦敦</div>
+                <div class="timezone">UTC+0</div>
+                <div class="time" id="time-london"></div>
+                <div class="date" id="date-london"></div>
+            </div>
+
+            <div class="clock-card" data-timezone="Asia/Tokyo">
+                <div class="city">东京</div>
+                <div class="timezone">UTC+9</div>
+                <div class="time" id="time-tokyo"></div>
+                <div class="date" id="date-tokyo"></div>
+            </div>
+
+            <div class="clock-card" data-timezone="Australia/Sydney">
+                <div class="city">悉尼</div>
+                <div class="timezone">UTC+11</div>
+                <div class="time" id="time-sydney"></div>
+                <div class="date" id="date-sydney"></div>
+            </div>
+
+            <div class="clock-card" data-timezone="Europe/Paris">
+                <div class="city">巴黎</div>
+                <div class="timezone">UTC+1</div>
+                <div class="time" id="time-paris"></div>
+                <div class="date" id="date-paris"></div>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <h2>🔍 Bing 搜索</h2>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="输入搜索关键词...">
+                <button onclick="searchBing()">搜索</button>
+            </div>
+            <div class="bing-link">
+                <a href="https://www.bing.com" target="_blank">直接访问 Bing 搜索</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateClock(timezone, timeElementId, dateElementId) {
+            const now = new Date();
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false, timeZone: timezone };
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: timezone };
+            
+            const timeStr = now.toLocaleTimeString('zh-CN', timeOptions);
+            const dateStr = now.toLocaleDateString('zh-CN', dateOptions);
+            
+            document.getElementById(timeElementId).textContent = timeStr;
+            document.getElementById(dateElementId).textContent = dateStr;
+        }
+
+        function updateAllClocks() {
+            updateClock('Asia/Shanghai', 'time-shanghai', 'date-shanghai');
+            updateClock('America/New_York', 'time-newyork', 'date-newyork');
+            updateClock('Europe/London', 'time-london', 'date-london');
+            updateClock('Asia/Tokyo', 'time-tokyo', 'date-tokyo');
+            updateClock('Australia/Sydney', 'time-sydney', 'date-sydney');
+            updateClock('Europe/Paris', 'time-paris', 'date-paris');
+        }
+
+        function searchBing() {
+            const query = document.getElementById('search-input').value.trim();
+            if (query) {
+                window.open(`https://www.bing.com/search?q=${encodeURIComponent(query)}`, '_blank');
+            }
+        }
+
+        document.getElementById('search-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchBing();
+            }
+        });
+
+        updateAllClocks();
+        setInterval(updateAllClocks, 1000);
+    </script>
+</body>
+</html>

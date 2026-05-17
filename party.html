@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国共产党专题</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --party-red: #dc2626;
+            --party-dark: #991b1b;
+            --party-light: #ef4444;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--party-red) 0%, var(--party-dark) 100%);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.4);
+        }
+        .header h1 {
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header p {
+            color: rgba(255,255,255,0.8);
+            font-size: 16px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        .section {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--party-red);
+        }
+        .section h2 {
+            color: var(--party-light);
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section h2::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--party-red);
+            border-radius: 50%;
+        }
+        .section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+        .section p:last-child {
+            margin-bottom: 0;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .card:hover {
+            background: rgba(220, 38, 38, 0.15);
+            border-color: var(--party-red);
+            transform: translateY(-3px);
+        }
+        .card h3 {
+            color: var(--party-light);
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+        .card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .card .date {
+            font-size: 12px;
+            color: rgba(255,255,255,0.5);
+        }
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--party-red) 0%, transparent 100%);
+        }
+        .timeline-item {
+            position: relative;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 25px;
+            width: 12px;
+            height: 12px;
+            background: var(--party-red);
+            border-radius: 50%;
+            border: 3px solid var(--bg-secondary);
+        }
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-item h4 {
+            color: var(--party-light);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .timeline-item .year {
+            font-size: 14px;
+            color: rgba(220, 38, 38, 0.8);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .timeline-item p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .quote {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.2), rgba(220, 38, 38, 0.05));
+            border-left: 4px solid var(--party-red);
+            padding: 20px 25px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+        }
+        .quote p {
+            font-style: italic;
+            color: var(--text-primary);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        .quote .author {
+            text-align: right;
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .button {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--party-red);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .button:hover {
+            background: var(--party-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+        }
+        .footer {
+            background: #020617;
+            padding: 30px;
+            text-align: center;
+            margin-top: 50px;
+            border-top: 1px solid rgba(220, 38, 38, 0.3);
+        }
+        .footer p {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(220, 38, 38, 0.1);
+            border-radius: 12px;
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--party-light);
+        }
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔴 中国共产党专题</h1>
+        <p>不忘初心，牢记使命 · 为中国人民谋幸福，为中华民族谋复兴</p>
+    </div>
+
+    <div class="container">
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value">1921</div>
+                <div class="stat-label">成立年份</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">100+</div>
+                <div class="stat-label">年光辉历程</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">9800万+</div>
+                <div class="stat-label">党员数量</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">20大</div>
+                <div class="stat-label">全国代表大会</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>党的性质和宗旨</h2>
+            <p>中国共产党是中国工人阶级的先锋队，同时是中国人民和中华民族的先锋队，是中国特色社会主义事业的领导核心，代表中国先进生产力的发展要求，代表中国先进文化的前进方向，代表中国最广大人民的根本利益。</p>
+            <p>党的最高理想和最终目标是实现共产主义。</p>
+            <p>中国共产党以马克思列宁主义、毛泽东思想、邓小平理论、"三个代表"重要思想、科学发展观、习近平新时代中国特色社会主义思想作为自己的行动指南。</p>
+            <p>全心全意为人民服务是党的根本宗旨。党在自己的工作中实行群众路线，一切为了群众，一切依靠群众，从群众中来，到群众中去，把党的正确主张变为群众的自觉行动。</p>
+        </div>
+
+        <div class="section">
+            <h2>党的光辉历程</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="year">1921年</div>
+                    <h4>中国共产党成立</h4>
+                    <p>7月23日，中国共产党第一次全国代表大会在上海召开，标志着中国共产党正式成立，掀开了中国历史的新篇章。</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">1949年</div>
+                    <h4>中华人民共和国成立</h4>
+                    <p>10月1日，毛泽东主席在天安门城楼庄严宣告中华人民共和国中央人民政府成立，中国人民从此站起来了。</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">1978年</div>
+                    <h4>改革开放</h4>
+                    <p>党的十一届三中全会召开，作出了把党和国家工作中心转移到经济建设上来、实行改革开放的历史性决策。</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2012年</div>
+                    <h4>新时代开启</h4>
+                    <p>党的十八大召开，中国特色社会主义进入新时代，习近平新时代中国特色社会主义思想成为党和国家必须长期坚持的指导思想。</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="year">2022年</div>
+                    <h4>党的二十大</h4>
+                    <p>党的二十大胜利召开，擘画了全面建设社会主义现代化国家、全面推进中华民族伟大复兴的宏伟蓝图。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>核心价值观</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🇨🇳 富强</h3>
+                    <p>国家富强是民族复兴的基础，是人民幸福的保障。</p>
+                </div>
+                <div class="card">
+                    <h3>⚖️ 民主</h3>
+                    <p>人民当家作主是社会主义民主政治的本质特征。</p>
+                </div>
+                <div class="card">
+                    <h3>⚖️ 文明</h3>
+                    <p>物质文明与精神文明协调发展，构建和谐社会。</p>
+                </div>
+                <div class="card">
+                    <h3>🤝 和谐</h3>
+                    <p>社会和谐是中国特色社会主义的本质属性。</p>
+                </div>
+                <div class="card">
+                    <h3>🚩 自由</h3>
+                    <p>保障公民合法权利，促进人的全面发展。</p>
+                </div>
+                <div class="card">
+                    <h3>⚖️ 平等</h3>
+                    <p>法律面前人人平等，机会均等，权利平等。</p>
+                </div>
+                <div class="card">
+                    <h3>⚖️ 公正</h3>
+                    <p>公平正义是社会主义法治的价值追求。</p>
+                </div>
+                <div class="card">
+                    <h3>⚖️ 法治</h3>
+                    <p>依法治国，建设社会主义法治国家。</p>
+                </div>
+                <div class="card">
+                    <h3>❤️ 爱国</h3>
+                    <p>热爱祖国，维护国家统一和民族团结。</p>
+                </div>
+                <div class="card">
+                    <h3>🤝 敬业</h3>
+                    <p>忠于职守，精益求精，创造卓越业绩。</p>
+                </div>
+                <div class="card">
+                    <h3>🤝 诚信</h3>
+                    <p>诚实守信，言行一致，坚守道德底线。</p>
+                </div>
+                <div class="card">
+                    <h3>🤝 友善</h3>
+                    <p>与人为善，互助友爱，构建和谐人际关系。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>领导人重要讲话</h2>
+            <div class="quote">
+                <p>"江山就是人民，人民就是江山。中国共产党领导人民打江山、守江山，守的是人民的心。"</p>
+                <div class="author">——习近平总书记</div>
+            </div>
+            <div class="quote">
+                <p>"中国共产党人的初心和使命，就是为中国人民谋幸福，为中华民族谋复兴。"</p>
+                <div class="author">——习近平总书记</div>
+            </div>
+            <div class="quote">
+                <p>"人民对美好生活的向往，就是我们的奋斗目标。"</p>
+                <div class="author">——习近平总书记</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>学习资源</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>📖 党章学习</h3>
+                    <p>深入学习中国共产党章程，了解党的纲领和章程规定。</p>
+                    <div class="date">重要学习资料</div>
+                </div>
+                <div class="card">
+                    <h3>📚 党史学习</h3>
+                    <p>学习党的历史，传承红色基因，牢记初心使命。</p>
+                    <div class="date">四史教育</div>
+                </div>
+                <div class="card">
+                    <h3>📰 重要文献</h3>
+                    <p>党的重要文献、决议和政策文件汇编。</p>
+                    <div class="date">官方发布</div>
+                </div>
+                <div class="card">
+                    <h3>🎬 教育视频</h3>
+                    <p>党史纪录片、专题讲座和学习视频。</p>
+                    <div class="date">多媒体资源</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="text-align: center;">
+            <h2 style="justify-content: center;">不忘初心，牢记使命</h2>
+            <p style="text-align: center; font-size: 16px;">让我们紧密团结在以习近平同志为核心的党中央周围，为全面建设社会主义现代化国家、全面推进中华民族伟大复兴而团结奋斗！</p>
+            <a href="https://www.12371.cn/" class="button" style="margin-top: 20px;">🔗 共产党员网</a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>中国共产党专题 · 不忘初心，牢记使命</p>
+        <p style="margin-top: 10px; font-size: 12px;">版权所有 · 仅供学习参考</p>
+    </div>
+</body>
+</html>

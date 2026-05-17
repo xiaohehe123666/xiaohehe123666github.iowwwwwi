@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网页制作教程 - GLOW IT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            line-height: 1.8;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar h1 {
+            font-size: 24px;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar a {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .navbar a:hover {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        /* 头部区域 */
+        .header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .header h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 主内容区 */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 章节样式 */
+        .chapter {
+            margin-bottom: 50px;
+        }
+
+        .chapter-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chapter-title::before {
+            content: '';
+            width: 8px;
+            height: 24px;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            border-radius: 4px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 30px 0 15px;
+            color: #f1f5f9;
+        }
+
+        .subsection-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 20px 0 10px;
+            color: #cbd5e1;
+        }
+
+        /* 段落样式 */
+        p {
+            margin-bottom: 15px;
+            color: #cbd5e1;
+            text-align: justify;
+        }
+
+        /* 列表样式 */
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* 代码样式 */
+        pre {
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        code {
+            background: rgba(59, 130, 246, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            color: #60a5fa;
+        }
+
+        /* 表格样式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        th {
+            background: rgba(59, 130, 246, 0.2);
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        /* 提示框样式 */
+        .tip-box {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-box.warning {
+            background: rgba(251, 191, 36, 0.1);
+            border-left-color: #fbbf24;
+        }
+
+        .tip-box.success {
+            background: rgba(16, 185, 129, 0.1);
+            border-left-color: #10b981;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #e2e8f0;
+        }
+
+        /* 图片容器 */
+        .image-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .image-caption {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 10px;
+        }
+
+        /* 标签页样式 */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            border-radius: 6px 6px 0 0;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .tab-btn.active {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+            border-bottom: 2px solid #3b82f6;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(30, 41, 59, 0.9);
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            margin-top: 50px;
+        }
+
+        /* 目录 */
+        .toc {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 40px;
+        }
+
+        .toc-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toc ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toc a:hover {
+            color: #3b82f6;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navbar h1 {
+                font-size: 18px;
+            }
+            
+            .header h2 {
+                font-size: 28px;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .chapter-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="navbar">
+        <h1>🎨 网页制作教程</h1>
+        <a href="index.html">← 返回首页</a>
+    </div>
+
+    <!-- 头部区域 -->
+    <div class="header">
+        <h2>从零开始学习网页制作</h2>
+        <p>全面系统的网页开发教程，从HTML基础到CSS样式，再到JavaScript交互，助你成为优秀的网页开发者</p>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <!-- 目录 -->
+        <div class="toc">
+            <div class="toc-title">📚 目录</div>
+            <ul>
+                <li><a href="#chapter1">第一章：网页制作基础</a></li>
+                <li><a href="#chapter2">第二章：HTML基础</a></li>
+                <li><a href="#chapter3">第三章：CSS样式</a></li>
+                <li><a href="#chapter4">第四章：JavaScript基础</a></li>
+                <li><a href="#chapter5">第五章：响应式设计</a></li>
+                <li><a href="#chapter6">第六章：实战项目</a></li>
+                <li><a href="#chapter7">第七章：部署上线</a></li>
+            </ul>
+        </div>
+
+        <!-- 第一章：网页制作基础 -->
+        <div class="chapter" id="chapter1">
+            <div class="chapter-title">第一章：网页制作基础</div>
+            
+            <p>网页制作是一项综合性的技能，涉及多个技术领域。在开始学习之前，了解网页的基本概念和工作原理非常重要。</p>
+
+            <div class="section-title">1.1 什么是网页</div>
+            <p>网页是构成网站的基本单元，它是一种使用HTML（超文本标记语言）编写的文档，可以在互联网上通过浏览器访问。一个网页通常包含文本、图片、链接、视频等多种元素。</p>
+
+            <div class="section-title">1.2 网页的工作原理</div>
+            <p>当你在浏览器中输入一个网址时，浏览器会向服务器发送一个请求。服务器收到请求后，会将对应的HTML文件发送回浏览器。浏览器接收到HTML文件后，会解析并渲染页面，最终呈现给用户。</p>
+
+            <div class="section-title">1.3 网页制作的三大核心技术</div>
+            <ol>
+                <li><strong>HTML（超文本标记语言）</strong>：负责网页的结构和内容</li>
+                <li><strong>CSS（层叠样式表）</strong>：负责网页的样式和外观</li>
+                <li><strong>JavaScript</strong>：负责网页的交互和动态效果</li>
+            </ol>
+
+            <div class="section-title">1.4 开发工具准备</div>
+            <p>开始网页制作前，你需要准备一些基本工具：</p>
+            <ul>
+                <li><strong>文本编辑器</strong>：推荐使用VS Code、Sublime Text或Atom</li>
+                <li><strong>浏览器</strong>：推荐使用Chrome或Firefox进行开发调试</li>
+                <li><strong>本地服务器（可选）</strong>：用于测试动态网页</li>
+            </ul>
+
+            <div class="tip-box">
+                <div class="tip-title">💡 提示</div>
+                <p>VS Code是目前最流行的前端开发工具，它提供了丰富的插件和强大的功能，非常适合初学者使用。</p>
+            </div>
+
+            <div class="section-title">1.5 网页制作的基本流程</div>
+            <p>一个完整的网页制作流程通常包括以下步骤：</p>
+            <ol>
+                <li><strong>需求分析</strong>：明确网页的目的和功能</li>
+                <li><strong>设计规划</strong>：绘制草图或设计稿</li>
+                <li><strong>结构搭建</strong>：使用HTML构建页面结构</li>
+                <li><strong>样式设计</strong>：使用CSS美化页面</li>
+                <li><strong>交互开发</strong>：使用JavaScript添加交互功能</li>
+                <li><strong>测试调试</strong>：检查页面在不同浏览器和设备上的表现</li>
+                <li><strong>部署上线</strong>：将网页上传到服务器</li>
+            </ol>
+        </div>
+
+        <!-- 第二章：HTML基础 -->
+        <div class="chapter" id="chapter2">
+            <div class="chapter-title">第二章：HTML基础</div>
+            
+            <p>HTML是网页的骨架，它定义了网页的结构和内容。学习HTML是网页制作的第一步。</p>
+
+            <div class="section-title">2.1 HTML文档结构</div>
+            <p>一个基本的HTML文档包含以下结构：</p>
+            <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;网页标题&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    <!-- 网页内容 -->
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+            <div class="tip-box success">
+                <div class="tip-title">✅ 关键点</div>
+                <p><code>&lt;!DOCTYPE html&gt;</code>声明文档类型，<code>&lt;html&gt;</code>是根元素，<code>&lt;head&gt;</code>包含元数据，<code>&lt;body&gt;</code>包含可见内容。</p>
+            </div>
+
+            <div class="section-title">2.2 常用HTML标签</div>
+            
+            <div class="subsection-title">2.2.1 文本标签</div>
+            <p>用于标记文本内容的标签：</p>
+            <table>
+                <tr>
+                    <th>标签</th>
+                    <th>说明</th>
+                    <th>示例</th>
+                </tr>
+                <tr>
+                    <td>&lt;h1&gt;-&lt;h6&gt;</td>
+                    <td>标题标签，h1最大，h6最小</td>
+                    <td>&lt;h1&gt;这是标题&lt;/h1&gt;</td>
+                </tr>
+                <tr>
+                    <td>&lt;p&gt;</td>
+                    <td>段落标签</td>
+                    <td>&lt;p&gt;这是段落&lt;/p&gt;</td>
+                </tr>
+                <tr>
+                    <td>&lt;strong&gt;</td>
+                    <td>加粗文本</td>
+                    <td>&lt;strong&gt;加粗&lt;/strong&gt;</td>
+                </tr>
+                <tr>
+                    <td>&lt;em&gt;</td>
+                    <td>斜体文本</td>
+                    <td>&lt;em&gt;斜体&lt;/em&gt;</td>
+                </tr>
+                <tr>
+                    <td>&lt;a&gt;</td>
+                    <td>链接标签</td>
+                    <td>&lt;a href="url"&gt;链接&lt;/a&gt;</td>
+                </tr>
+            </table>
+
+            <div class="subsection-title">2.2.2 列表标签</div>
+            <p>HTML支持有序列表和无序列表：</p>
+            <pre>&lt;!-- 无序列表 --&gt;
+&lt;ul&gt;
+    &lt;li&gt;项目1&lt;/li&gt;
+    &lt;li&gt;项目2&lt;/li&gt;
+    &lt;li&gt;项目3&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- 有序列表 --&gt;
+&lt;ol&gt;
+    &lt;li&gt;第一步&lt;/li&gt;
+    &lt;li&gt;第二步&lt;/li&gt;
+    &lt;li&gt;第三步&lt;/li&gt;
+&lt;/ol&gt;</pre>
+
+            <div class="subsection-title">2.2.3 图片标签</div>
+            <p>使用<code>&lt;img&gt;</code>标签插入图片：</p>
+            <pre>&lt;img src="image.jpg" alt="图片描述" width="300" height="200"&gt;</pre>
+            <p><code>src</code>属性指定图片路径，<code>alt</code>属性提供替代文本，用于图片无法显示时的提示。</p>
+
+            <div class="subsection-title">2.2.4 表单标签</div>
+            <p>表单用于收集用户输入：</p>
+            <pre>&lt;form action="submit.php" method="POST"&gt;
+    &lt;label&gt;用户名：&lt;/label&gt;
+    &lt;input type="text" name="username"&gt;
+    
+    &lt;label&gt;密码：&lt;/label&gt;
+    &lt;input type="password" name="password"&gt;
+    
+    &lt;input type="submit" value="提交"&gt;
+&lt;/form&gt;</pre>
+
+            <div class="section-title">2.3 HTML5新特性</div>
+            <p>HTML5引入了许多新标签，使页面结构更加语义化：</p>
+            <ul>
+                <li><code>&lt;header&gt;</code> - 页面头部</li>
+                <li><code>&lt;nav&gt;</code> - 导航栏</li>
+                <li><code>&lt;main&gt;</code> - 主要内容</li>
+                <li><code>&lt;section&gt;</code> - 章节</li>
+                <li><code>&lt;article&gt;</code> - 文章</li>
+                <li><code>&lt;footer&gt;</code> - 页脚</li>
+            </ul>
+
+            <div class="tip-box warning">
+                <div class="tip-title">⚠️ 注意</div>
+                <p>虽然HTML5新标签更语义化，但在实际开发中，<code>&lt;div&gt;</code>和<code>&lt;span&gt;</code>仍然是最常用的布局标签。</p>
+            </div>
+        </div>
+
+        <!-- 第三章：CSS样式 -->
+        <div class="chapter" id="chapter3">
+            <div class="chapter-title">第三章：CSS样式</div>
+            
+            <p>CSS用于美化网页，控制页面的视觉效果。掌握CSS是制作精美网页的关键。</p>
+
+            <div class="section-title">3.1 CSS基础语法</div>
+            <p>CSS规则由选择器和声明块组成：</p>
+            <pre>选择器 {
+    属性: 值;
+    属性: 值;
+}</pre>
+
+            <div class="section-title">3.2 CSS选择器</div>
+            <p>选择器用于选择要应用样式的元素：</p>
+            <table>
+                <tr>
+                    <th>选择器</th>
+                    <th>说明</th>
+                    <th>示例</th>
+                </tr>
+                <tr>
+                    <td>元素选择器</td>
+                    <td>选择指定元素</td>
+                    <td>p { color: red; }</td>
+                </tr>
+                <tr>
+                    <td>类选择器</td>
+                    <td>选择指定类名的元素</td>
+                    <td>.class { color: red; }</td>
+                </tr>
+                <tr>
+                    <td>ID选择器</td>
+                    <td>选择指定ID的元素</td>
+                    <td>#id { color: red; }</td>
+                </tr>
+                <tr>
+                    <td>后代选择器</td>
+                    <td>选择父元素内的子元素</td>
+                    <td>div p { color: red; }</td>
+                </tr>
+                <tr>
+                    <td>伪类选择器</td>
+                    <td>选择元素的特定状态</td>
+                    <td>a:hover { color: red; }</td>
+                </tr>
+            </table>
+
+            <div class="section-title">3.3 CSS引入方式</div>
+            <p>CSS可以通过三种方式引入：</p>
+            <ol>
+                <li><strong>内联样式</strong>：直接在元素上使用<code>style</code>属性</li>
+                <li><strong>内部样式表</strong>：在<code>&lt;style&gt;</code>标签中定义</li>
+                <li><strong>外部样式表</strong>：通过<code>&lt;link&gt;</code>标签引入外部CSS文件</li>
+            </ol>
+
+            <pre>&lt;!-- 外部样式表推荐方式 --&gt;
+&lt;link rel="stylesheet" href="styles.css"&gt;</pre>
+
+            <div class="section-title">3.4 常用CSS属性</div>
+            
+            <div class="subsection-title">3.4.1 文本样式</div>
+            <pre>p {
+    font-family: 'Microsoft YaHei', sans-serif;
+    font-size: 16px;
+    font-weight: normal;
+    color: #333;
+    text-align: center;
+    line-height: 1.6;
+    text-decoration: none;
+}</pre>
+
+            <div class="subsection-title">3.4.2 背景样式</div>
+            <pre>body {
+    background-color: #f5f5f5;
+    background-image: url('bg.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}</pre>
+
+            <div class="subsection-title">3.4.3 盒子模型</div>
+            <p>CSS盒模型是布局的基础：</p>
+            <pre>.box {
+    width: 300px;
+    height: 200px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    margin: 10px;
+    box-sizing: border-box;
+}</pre>
+
+            <div class="subsection-title">3.4.4 布局属性</div>
+            <pre>.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}</pre>
+
+            <div class="section-title">3.5 CSS动画</div>
+            <p>CSS可以创建简单的动画效果：</p>
+            <pre>.box {
+    animation: move 2s ease-in-out infinite;
+}
+
+@keyframes move {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(100px); }
+    100% { transform: translateX(0); }
+}</pre>
+
+            <div class="tip-box success">
+                <div class="tip-title">✅ 推荐学习</div>
+                <p>Flexbox和Grid是现代CSS布局的核心，掌握它们可以轻松实现各种复杂布局。</p>
+            </div>
+        </div>
+
+        <!-- 第四章：JavaScript基础 -->
+        <div class="chapter" id="chapter4">
+            <div class="chapter-title">第四章：JavaScript基础</div>
+            
+            <p>JavaScript使网页具有交互性，是前端开发中最重要的编程语言之一。</p>
+
+            <div class="section-title">4.1 JavaScript基础语法</div>
+            <p>一个简单的JavaScript示例：</p>
+            <pre>// 变量声明
+let name = "张三";
+const age = 25;
+var isStudent = true;
+
+// 数据类型
+let num = 100;
+let str = "Hello";
+let arr = [1, 2, 3];
+let obj = { name: "张三", age: 25 };
+
+// 函数定义
+function sayHello() {
+    console.log("Hello World!");
+}
+
+// 条件语句
+if (age >= 18) {
+    console.log("成年人");
+} else {
+    console.log("未成年人");
+}
+
+// 循环
+for (let i = 0; i < 10; i++) {
+    console.log(i);
+}</pre>
+
+            <div class="section-title">4.2 DOM操作</div>
+            <p>JavaScript可以通过DOM操作网页元素：</p>
+            <pre>// 获取元素
+let element = document.getElementById("myId");
+let elements = document.getElementsByClassName("myClass");
+let query = document.querySelector(".myClass");
+
+// 修改内容
+element.innerHTML = "新内容";
+element.textContent = "纯文本";
+
+// 修改样式
+element.style.color = "red";
+element.style.fontSize = "20px";
+
+// 添加事件监听
+element.addEventListener("click", function() {
+    alert("点击了！");
+});</pre>
+
+            <div class="section-title">4.3 事件处理</div>
+            <p>常用的DOM事件：</p>
+            <table>
+                <tr>
+                    <th>事件</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>click</td>
+                    <td>鼠标点击</td>
+                </tr>
+                <tr>
+                    <td>mouseover</td>
+                    <td>鼠标悬停</td>
+                </tr>
+                <tr>
+                    <td>keydown</td>
+                    <td>键盘按下</td>
+                </tr>
+                <tr>
+                    <td>load</td>
+                    <td>页面加载完成</td>
+                </tr>
+                <tr>
+                    <td>submit</td>
+                    <td>表单提交</td>
+                </tr>
+            </table>
+
+            <div class="section-title">4.4 AJAX与Fetch</div>
+            <p>JavaScript可以通过AJAX从服务器获取数据：</p>
+            <pre>// 使用fetch获取数据
+fetch('https://api.example.com/data')
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+    })
+    .catch(error => {
+        console.error('Error:', error);
+    });
+
+// 发送POST请求
+fetch('https://api.example.com/submit', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ name: '张三' })
+})
+.then(response => response.json())
+.then(data => console.log(data));</pre>
+
+            <div class="section-title">4.5 定时器</div>
+            <p>JavaScript提供定时器功能：</p>
+            <pre>// 一次性定时器
+setTimeout(function() {
+    console.log("1秒后执行");
+}, 1000);
+
+// 周期性定时器
+let interval = setInterval(function() {
+    console.log("每1秒执行一次");
+}, 1000);
+
+// 清除定时器
+clearInterval(interval);</pre>
+        </div>
+
+        <!-- 第五章：响应式设计 -->
+        <div class="chapter" id="chapter5">
+            <div class="chapter-title">第五章：响应式设计</div>
+            
+            <p>响应式设计使网页能够适应不同屏幕尺寸的设备，是现代网页开发的必备技能。</p>
+
+            <div class="section-title">5.1 视口设置</div>
+            <p>在HTML中设置视口：</p>
+            <pre>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</pre>
+
+            <div class="section-title">5.2 媒体查询</div>
+            <p>使用媒体查询为不同设备应用不同样式：</p>
+            <pre>/* 默认样式 */
+.container {
+    width: 1200px;
+    margin: 0 auto;
+}
+
+/* 平板设备 */
+@media (max-width: 1024px) {
+    .container {
+        width: 90%;
+    }
+}
+
+/* 手机设备 */
+@media (max-width: 768px) {
+    .container {
+        width: 95%;
+        padding: 0 10px;
+    }
+}</pre>
+
+            <div class="section-title">5.3 弹性布局</div>
+            <p>使用Flexbox创建响应式布局：</p>
+            <pre>.flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.flex-item {
+    flex: 1;
+    min-width: 250px;
+}</pre>
+
+            <div class="section-title">5.4 图片响应式</div>
+            <p>确保图片适应不同屏幕：</p>
+            <pre>img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 使用picture元素 */
+&lt;picture&gt;
+    &lt;source media="(max-width: 600px)" srcset="small.jpg"&gt;
+    &lt;source media="(max-width: 1024px)" srcset="medium.jpg"&gt;
+    &lt;img src="large.jpg" alt="图片"&gt;
+&lt;/picture&gt;</pre>
+
+            <div class="tip-box">
+                <div class="tip-title">💡 提示</div>
+                <p>移动端优先（Mobile First）是现代响应式设计的主流策略，先为手机设计，再逐步优化大屏体验。</p>
+            </div>
+        </div>
+
+        <!-- 第六章：实战项目 -->
+        <div class="chapter" id="chapter6">
+            <div class="chapter-title">第六章：实战项目</div>
+            
+            <p>理论学习后，通过实际项目练习可以加深理解。下面是一个简单的个人主页项目示例。</p>
+
+            <div class="section-title">6.1 项目结构</div>
+            <pre>my-website/
+├── index.html       # 主页
+├── styles.css       # 样式文件
+├── script.js        # JavaScript文件
+└── images/          # 图片文件夹</pre>
+
+            <div class="section-title">6.2 HTML结构</div>
+            <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;个人主页&lt;/title&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;nav&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#home"&gt;首页&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#about"&gt;关于&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#skills"&gt;技能&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#contact"&gt;联系&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    
+    &lt;main&gt;
+        &lt;section id="home"&gt;
+            &lt;h1&gt;你好，我是张三&lt;/h1&gt;
+            &lt;p&gt;前端开发者 | 热爱编程&lt;/p&gt;
+        &lt;/section&gt;
+        
+        &lt;section id="about"&gt;
+            &lt;h2&gt;关于我&lt;/h2&gt;
+            &lt;p&gt;简介内容...&lt;/p&gt;
+        &lt;/section&gt;
+        
+        &lt;section id="skills"&gt;
+            &lt;h2&gt;技能&lt;/h2&gt;
+            &lt;div class="skills"&gt;
+                &lt;span&gt;HTML&lt;/span&gt;
+                &lt;span&gt;CSS&lt;/span&gt;
+                &lt;span&gt;JavaScript&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/section&gt;
+        
+        &lt;section id="contact"&gt;
+            &lt;h2&gt;联系我&lt;/h2&gt;
+            &lt;form&gt;
+                &lt;input type="text" placeholder="姓名"&gt;
+                &lt;input type="email" placeholder="邮箱"&gt;
+                &lt;textarea placeholder="留言"&gt;&lt;/textarea&gt;
+                &lt;button type="submit"&gt;发送&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+    
+    &lt;footer&gt;
+        &lt;p&gt;© 2024 张三的个人主页&lt;/p&gt;
+    &lt;/footer&gt;
+    
+    &lt;script src="script.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+            <div class="section-title">6.3 CSS样式</div>
+            <pre>* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    background: #333;
+    padding: 1rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+section {
+    padding: 4rem 2rem;
+}
+
+#home {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.skills span {
+    background: #f4f4f4;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+}
+
+form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+input, textarea {
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    background: #667eea;
+    color: white;
+    padding: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}</pre>
+
+            <div class="section-title">6.4 JavaScript交互</div>
+            <pre>// 平滑滚动
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        target.scrollIntoView({ behavior: 'smooth' });
+    });
+});
+
+// 表单提交
+document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('留言已发送！');
+    this.reset();
+});
+
+// 导航栏滚动效果
+window.addEventListener('scroll', function() {
+    const header = document.querySelector('header');
+    if (window.scrollY > 50) {
+        header.style.background = 'rgba(51, 51, 51, 0.9)';
+    } else {
+        header.style.background = '#333';
+    }
+});</pre>
+
+            <div class="tip-box success">
+                <div class="tip-title">✅ 实践建议</div>
+                <p>完成这个项目后，可以尝试添加更多功能，比如：响应式菜单、动画效果、数据展示等。</p>
+            </div>
+        </div>
+
+        <!-- 第七章：部署上线 -->
+        <div class="chapter" id="chapter7">
+            <div class="chapter-title">第七章：部署上线</div>
+            
+            <p>完成网页开发后，需要将其部署到服务器上才能让其他人访问。</p>
+
+            <div class="section-title">7.1 选择托管平台</div>
+            <p>常用的网页托管平台：</p>
+            <ul>
+                <li><strong>GitHub Pages</strong>：免费托管静态网站，适合个人项目</li>
+                <li><strong>Netlify</strong>：功能强大，支持自动部署</li>
+                <li><strong>Vercel</strong>：专注前端部署，速度快</li>
+                <li><strong>阿里云/腾讯云</strong>：国内云服务商，适合企业项目</li>
+            </ul>
+
+            <div class="section-title">7.2 使用GitHub Pages部署</div>
+            <p>步骤：</p>
+            <ol>
+                <li>在GitHub上创建仓库</li>
+                <li>将网页文件推送到仓库</li>
+                <li>在仓库设置中开启GitHub Pages</li>
+                <li>选择分支和目录</li>
+            </ol>
+
+            <div class="section-title">7.3 域名配置</div>
+            <p>可以为网站配置自定义域名：</p>
+            <ol>
+                <li>购买域名（推荐阿里云、腾讯云）</li>
+                <li>在域名管理中添加DNS记录</li>
+                <li>在托管平台配置域名</li>
+                <li>添加SSL证书（推荐Let's Encrypt）</li>
+            </ol>
+
+            <div class="section-title">7.4 性能优化</div>
+            <p>部署前进行性能优化：</p>
+            <ul>
+                <li><strong>压缩文件</strong>：压缩HTML、CSS、JavaScript文件</li>
+                <li><strong>图片优化</strong>：使用WebP格式，压缩图片大小</li>
+                <li><strong>代码分割</strong>：按需加载JavaScript模块</li>
+                <li><strong>缓存策略</strong>：配置HTTP缓存头</li>
+            </ul>
+
+            <div class="tip-box warning">
+                <div class="tip-title">⚠️ 注意</div>
+                <p>部署到国内服务器需要进行ICP备案，否则网站无法正常访问。</p>
+            </div>
+
+            <div class="section-title">7.5 上线检查清单</div>
+            <p>上线前检查以下内容：</p>
+            <ul>
+                <li>页面在不同浏览器中正常显示</li>
+                <li>移动端响应式效果正常</li>
+                <li>所有链接正常工作</li>
+                <li>表单提交功能正常</li>
+                <li>页面加载速度在可接受范围内</li>
+                <li>SEO优化（标题、描述、关键词）</li>
+            </ul>
+        </div>
+
+        <!-- 结语 -->
+        <div class="chapter">
+            <div class="chapter-title">结语</div>
+            <p>网页制作是一个持续学习的过程。随着技术的不断发展，新的工具和框架不断涌现。但无论技术如何变化，HTML、CSS、JavaScript这三大核心技术始终是基础。</p>
+            <p>希望本教程能帮助你入门网页制作。记住，实践是最好的学习方式，多写代码、多做项目，你一定能成为优秀的网页开发者！</p>
+            <div class="tip-box success">
+                <div class="tip-title">🚀 继续学习</div>
+                <p>学习完基础后，可以进一步学习：</p>
+                <ul>
+                    <li>前端框架：React、Vue、Angular</li>
+                    <li>CSS框架：Bootstrap、Tailwind CSS</li>
+                    <li>构建工具：Webpack、Vite</li>
+                    <li>版本控制：Git</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 GLOW IT - 网页制作教程</p>
+    </footer>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // 目录高亮
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.chapter');
+            let currentSection = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                if (window.scrollY >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.toc a').forEach(link => {
+                link.style.color = link.getAttribute('href') === `#${currentSection}` ? '#3b82f6' : '#94a3b8';
+            });
+        });
+    </script>
+</body>
+</html>

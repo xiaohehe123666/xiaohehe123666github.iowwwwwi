@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社区 - GLOW IT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar h1 {
+            font-size: 24px;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar a {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .navbar a:hover {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        /* 主内容区 */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 发帖区域 */
+        .post-form {
+            background: rgba(30, 41, 59, 0.8);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .post-form textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.5);
+            color: #e2e8f0;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .post-form textarea:focus {
+            border-color: #3b82f6;
+        }
+
+        .post-form .actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 15px;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* 帖子卡片 */
+        .post-card {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .post-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        /* 用户信息 */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .username {
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .post-time {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* 帖子内容 */
+        .post-content {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        /* 帖子操作栏 */
+        .post-actions {
+            display: flex;
+            gap: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .action-btn:hover {
+            color: #3b82f6;
+        }
+
+        .action-btn.liked {
+            color: #ef4444;
+        }
+
+        /* 评论区 */
+        .comments-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+
+        .comment-username {
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .comment-time {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .comment-text {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        /* 评论输入框 */
+        .comment-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .comment-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.5);
+            color: #e2e8f0;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .comment-input input:focus {
+            border-color: #3b82f6;
+        }
+
+        .btn-comment {
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* 统计信息 */
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        /* 活跃成员 */
+        .members-section {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .members-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .member-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .member-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .member-name {
+            font-size: 12px;
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        .member-role {
+            font-size: 10px;
+            color: #64748b;
+            background: rgba(99, 102, 241, 0.2);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        /* 热门标签 */
+        .tags-section {
+            margin-bottom: 20px;
+        }
+
+        .tags-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 6px 14px;
+            background: rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            font-size: 13px;
+            color: #60a5fa;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tag:hover {
+            background: rgba(59, 130, 246, 0.4);
+        }
+
+        /* 介绍区域 */
+        .intro-section {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(16, 185, 129, 0.2));
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .intro-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .intro-content {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        .intro-motto {
+            font-size: 16px;
+            font-weight: 500;
+            color: #fbbf24;
+            padding: 12px 20px;
+            background: rgba(251, 191, 36, 0.1);
+            border-radius: 25px;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .history-section {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .history-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #10b981);
+            flex-shrink: 0;
+            margin-top: 4px;
+        }
+
+        .timeline-content {
+            flex: 1;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        .timeline-date {
+            font-size: 12px;
+            color: #64748b;
+            margin-right: 10px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navbar h1 {
+                font-size: 18px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="navbar">
+        <h1>🌐 社区中心</h1>
+        <a href="index.html">← 返回首页</a>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <!-- 本站介绍 -->
+        <div class="intro-section">
+            <div class="intro-title">🌟 关于 GLOW IT</div>
+            <div class="intro-content">
+                GLOW IT 是一个面向编程爱好者的学习社区，致力于为每一位程序员提供免费的学习资源和交流平台。
+                无论你是刚入门的新手，还是经验丰富的开发者，这里都有属于你的一片天地。
+            </div>
+            <div class="intro-motto">💪 你不是一个人，放心去追梦，大胆去追梦！这里是每一个将要成为和已经成为优秀程序员的港湾</div>
+        </div>
+
+        <!-- 本站历史 -->
+        <div class="history-section">
+            <div class="history-title">📜 发展历程</div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content"><span class="timeline-date">2024年1月</span> GLOW IT 正式成立，开始为编程爱好者提供学习资源</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content"><span class="timeline-date">2024年6月</span> 在线编程功能上线，支持Python代码实时运行</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content"><span class="timeline-date">2025年1月</span> 社区功能上线，开启用户交流互动新篇章</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content"><span class="timeline-date">至今</span> 持续发展，致力于打造最优质的编程学习社区</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 统计信息 -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">1,234</div>
+                <div class="stat-label">社区成员</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5,678</div>
+                <div class="stat-label">帖子总数</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">12,345</div>
+                <div class="stat-label">评论数</div>
+            </div>
+        </div>
+
+        <!-- 活跃成员 -->
+        <div class="members-section">
+            <div class="section-title">👥 活跃成员</div>
+            <div class="members-list" id="membersList">
+                <!-- 成员会动态生成 -->
+            </div>
+        </div>
+
+        <!-- 热门标签 -->
+        <div class="tags-section">
+            <div class="tags-title">🔥 热门标签</div>
+            <div class="tags-list">
+                <span class="tag">#Python</span>
+                <span class="tag">#编程入门</span>
+                <span class="tag">#机器学习</span>
+                <span class="tag">#数据科学</span>
+                <span class="tag">#Web开发</span>
+                <span class="tag">#算法</span>
+                <span class="tag">#开源项目</span>
+                <span class="tag">#求职经验</span>
+            </div>
+        </div>
+
+        <!-- 发帖区域 -->
+        <div class="post-form">
+            <textarea id="postContent" placeholder="分享你的想法、问题或知识..."></textarea>
+            <div class="actions">
+                <button class="btn btn-primary" onclick="createPost()">发布帖子</button>
+            </div>
+        </div>
+
+        <!-- 帖子列表 -->
+        <div id="postsContainer">
+            <!-- 帖子会动态生成 -->
+        </div>
+    </div>
+
+    <script>
+        // 模拟数据 - 社区用户列表
+        const communityUsers = [
+            { username: '小明同学', avatar: '明', role: 'Python学习者' },
+            { username: 'AI研究员', avatar: '研', role: 'AI工程师' },
+            { username: '数据科学家', avatar: '科', role: '数据分析师' },
+            { username: '全栈开发者', avatar: '栈', role: '全栈工程师' },
+            { username: '编程达人', avatar: '达', role: '技术博主' },
+            { username: '算法大神', avatar: '算', role: '算法工程师' },
+            { username: '网络安全师', avatar: '安', role: '安全工程师' }
+        ];
+
+        // 模拟数据 - 帖子列表
+        const mockPosts = [
+            {
+                id: 1,
+                username: '小明同学',
+                avatar: '明',
+                content: '今天学习了Python的装饰器，感觉挺有意思的！装饰器可以在不修改函数代码的情况下扩展函数功能，太强大了！有没有大佬分享一下装饰器的实际应用场景？',
+                time: '2小时前',
+                likes: 42,
+                comments: [
+                    { username: '编程达人', avatar: '达', text: '装饰器在日志记录、性能监控、权限验证这些场景特别有用！', time: '1小时前' },
+                    { username: '新手小白', avatar: '白', text: '刚入门，求推荐学习资源', time: '30分钟前' },
+                    { username: '全栈开发者', avatar: '栈', text: '推荐看Flask框架的源码，里面大量使用了装饰器', time: '20分钟前' }
+                ],
+                liked: false
+            },
+            {
+                id: 2,
+                username: 'AI研究员',
+                avatar: '研',
+                content: '最近在研究大语言模型的微调技术，发现LoRA方法真的很高效！只需要训练少量参数就能获得不错的效果，强烈推荐给大家！',
+                time: '5小时前',
+                likes: 128,
+                comments: [
+                    { username: 'NLP爱好者', avatar: '爱', text: 'LoRA确实不错，请问有推荐的教程吗？', time: '4小时前' },
+                    { username: '机器学习专家', avatar: '机', text: 'Hugging Face的PEFT库集成了LoRA，可以直接用', time: '3小时前' },
+                    { username: '算法大神', avatar: '算', text: 'LoRA的秩选择很关键，一般选4或8效果比较好', time: '2小时前' }
+                ],
+                liked: true
+            },
+            {
+                id: 3,
+                username: '数据科学家',
+                avatar: '科',
+                content: '分享一个数据分析的小技巧：在处理时间序列数据时，使用滑动窗口可以很好地捕捉数据的趋势变化。配合可视化工具效果更佳！',
+                time: '昨天',
+                likes: 89,
+                comments: [
+                    { username: '量化分析师', avatar: '量', text: '感谢分享！这个方法在金融数据分析中也很常用', time: '昨天' },
+                    { username: '统计学渣', avatar: '渣', text: '学到了，马上去试试！', time: '昨天' },
+                    { username: 'Python新手', avatar: '新', text: '请问用什么库比较好？', time: '12小时前' },
+                    { username: '数据科学家', avatar: '科', text: 'pandas的rolling函数就很好用！', time: '10小时前' }
+                ],
+                liked: false
+            },
+            {
+                id: 4,
+                username: '全栈开发者',
+                avatar: '栈',
+                content: '刚完成了一个个人项目：用FastAPI + Vue3搭建的博客系统。感觉现代Web开发真的很方便，前后端分离的架构太香了！',
+                time: '2天前',
+                likes: 256,
+                comments: [
+                    { username: '前端工程师', avatar: '端', text: 'Vue3的组合式API确实很好用！', time: '2天前' },
+                    { username: '后端萌新', avatar: '萌', text: 'FastAPI性能怎么样？', time: '2天前' },
+                    { username: '架构师', avatar: '架', text: '可以开源出来让大家学习一下吗？', time: '1天前' },
+                    { username: '全栈开发者', avatar: '栈', text: '已经开源到GitHub了，链接在个人主页！', time: '12小时前' }
+                ],
+                liked: false
+            },
+            {
+                id: 5,
+                username: '算法大神',
+                avatar: '算',
+                content: '今天刷了一道动态规划的题，状态转移方程想了好久才想明白。分享一下心得：做DP题一定要先明确状态定义，然后找状态转移关系！',
+                time: '3小时前',
+                likes: 67,
+                comments: [
+                    { username: '编程达人', avatar: '达', text: 'DP确实需要多练，建议从简单的背包问题开始', time: '2小时前' },
+                    { username: '小明同学', avatar: '明', text: '大佬能推荐一些入门的DP题目吗？', time: '1小时前' }
+                ],
+                liked: false
+            },
+            {
+                id: 6,
+                username: '开源贡献者',
+                avatar: '源',
+                content: '第一次给开源项目提交PR，好紧张！不过社区的人都很友好，耐心地指导我修改。开源真的是很好的学习方式！',
+                time: '6小时前',
+                likes: 145,
+                comments: [
+                    { username: '全栈开发者', avatar: '栈', text: '恭喜！第一次PR总是最难忘的', time: '5小时前' },
+                    { username: '机器学习专家', avatar: '机', text: '哪个项目？我也想去看看', time: '4小时前' },
+                    { username: '开源贡献者', avatar: '源', text: '是一个Python的数据分析库', time: '3小时前' }
+                ],
+                liked: true
+            },
+            {
+                id: 7,
+                username: '云计算专家',
+                avatar: '云',
+                content: '最近在研究Serverless架构，发现FaaS确实能大大降低运维成本。特别是对于流量波动大的应用，自动扩缩容太香了！',
+                time: '昨天',
+                likes: 98,
+                comments: [
+                    { username: '架构师', avatar: '架', text: 'Serverless的冷启动问题现在解决得怎么样了？', time: '昨天' },
+                    { username: '云计算专家', avatar: '云', text: '现在很多厂商都有预热机制了，体验好了很多', time: '昨天' }
+                ],
+                liked: false
+            },
+            {
+                id: 8,
+                username: '网络安全师',
+                avatar: '安',
+                content: '给大家提个醒：最近钓鱼攻击很猖獗，收到不明邮件一定要仔细检查发件人地址！不要轻易点击链接或下载附件。',
+                time: '4小时前',
+                likes: 178,
+                comments: [
+                    { username: '数据科学家', avatar: '科', text: '收到！安全意识很重要', time: '3小时前' },
+                    { username: '前端工程师', avatar: '端', text: '有没有什么工具可以检测钓鱼链接？', time: '2小时前' },
+                    { username: '网络安全师', avatar: '安', text: '浏览器一般都有内置检测，另外可以用VirusTotal查一下', time: '1小时前' }
+                ],
+                liked: false
+            }
+        ];
+
+        // 当前用户
+        const currentUser = {
+            username: '当前用户',
+            avatar: '用'
+        };
+
+        // 头像颜色列表
+        const avatarColors = [
+            'linear-gradient(135deg, #3b82f6, #1d4ed8)',
+            'linear-gradient(135deg, #10b981, #059669)',
+            'linear-gradient(135deg, #f59e0b, #d97706)',
+            'linear-gradient(135deg, #ef4444, #dc2626)',
+            'linear-gradient(135deg, #8b5cf6, #7c3aed)',
+            'linear-gradient(135deg, #ec4899, #db2777)',
+            'linear-gradient(135deg, #06b6d4, #0891b2)',
+            'linear-gradient(135deg, #84cc16, #65a30d)'
+        ];
+
+        // 渲染活跃成员
+        function renderMembers() {
+            const container = document.getElementById('membersList');
+            container.innerHTML = '';
+
+            communityUsers.slice(0, 8).forEach((user, index) => {
+                const color = avatarColors[index % avatarColors.length];
+                const memberItem = document.createElement('div');
+                memberItem.className = 'member-item';
+                memberItem.innerHTML = `
+                    <div class="member-avatar" style="background: ${color}">${user.avatar}</div>
+                    <div class="member-name">${user.username}</div>
+                    <div class="member-role">${user.role}</div>
+                `;
+                container.appendChild(memberItem);
+            });
+        }
+
+        // 渲染帖子
+        function renderPosts() {
+            const container = document.getElementById('postsContainer');
+            container.innerHTML = '';
+
+            mockPosts.forEach(post => {
+                const postCard = document.createElement('div');
+                postCard.className = 'post-card';
+                postCard.innerHTML = `
+                    <div class="user-info">
+                        <div class="avatar">${post.avatar}</div>
+                        <div class="user-details">
+                            <div class="username">${post.username}</div>
+                            <div class="post-time">${post.time}</div>
+                        </div>
+                    </div>
+                    <div class="post-content">${post.content}</div>
+                    <div class="post-actions">
+                        <button class="action-btn ${post.liked ? 'liked' : ''}" onclick="toggleLike(${post.id})">
+                            <span>❤️</span>
+                            <span>${post.likes}</span>
+                        </button>
+                        <button class="action-btn" onclick="toggleComments(${post.id})">
+                            <span>💬</span>
+                            <span>${post.comments.length}</span>
+                        </button>
+                        <button class="action-btn">
+                            <span>🔗</span>
+                            <span>分享</span>
+                        </button>
+                    </div>
+                    <div class="comments-section" id="comments-${post.id}">
+                        ${renderComments(post.comments)}
+                        <div class="comment-input">
+                            <input type="text" placeholder="写下你的评论..." id="comment-input-${post.id}" onkeyup="handleCommentKeyup(event, ${post.id})">
+                            <button class="btn btn-primary btn-comment" onclick="addComment(${post.id})">发送</button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(postCard);
+            });
+        }
+
+        // 渲染评论
+        function renderComments(comments) {
+            if (!comments || comments.length === 0) {
+                return '<div style="text-align: center; color: #64748b; padding: 10px;">暂无评论，来发表第一条评论吧！</div>';
+            }
+            
+            return comments.map(comment => `
+                <div class="comment-item">
+                    <div class="comment-avatar">${comment.avatar}</div>
+                    <div class="comment-content">
+                        <div class="comment-header">
+                            <span class="comment-username">${comment.username}</span>
+                            <span class="comment-time">${comment.time}</span>
+                        </div>
+                        <div class="comment-text">${comment.text}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 创建帖子
+        function createPost() {
+            const content = document.getElementById('postContent').value.trim();
+            if (!content) {
+                alert('请输入内容');
+                return;
+            }
+
+            const newPost = {
+                id: Date.now(),
+                username: currentUser.username,
+                avatar: currentUser.avatar,
+                content: content,
+                time: '刚刚',
+                likes: 0,
+                comments: [],
+                liked: false
+            };
+
+            mockPosts.unshift(newPost);
+            document.getElementById('postContent').value = '';
+            renderPosts();
+        }
+
+        // 点赞/取消点赞
+        function toggleLike(postId) {
+            const post = mockPosts.find(p => p.id === postId);
+            if (post) {
+                post.liked = !post.liked;
+                post.likes += post.liked ? 1 : -1;
+                renderPosts();
+            }
+        }
+
+        // 切换评论显示
+        function toggleComments(postId) {
+            const commentsSection = document.getElementById(`comments-${postId}`);
+            if (commentsSection) {
+                commentsSection.style.display = commentsSection.style.display === 'none' ? 'block' : 'block';
+            }
+        }
+
+        // 添加评论
+        function addComment(postId) {
+            const input = document.getElementById(`comment-input-${postId}`);
+            const text = input.value.trim();
+            if (!text) return;
+
+            const post = mockPosts.find(p => p.id === postId);
+            if (post) {
+                post.comments.push({
+                    username: currentUser.username,
+                    avatar: currentUser.avatar,
+                    text: text,
+                    time: '刚刚'
+                });
+                input.value = '';
+                renderPosts();
+            }
+        }
+
+        // 评论输入框回车提交
+        function handleCommentKeyup(event, postId) {
+            if (event.key === 'Enter') {
+                addComment(postId);
+            }
+        }
+
+        // 页面加载完成后渲染
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMembers();
+            renderPosts();
+        });
+    </script>
+</body>
+</html>
